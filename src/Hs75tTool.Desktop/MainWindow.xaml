@@ -1,0 +1,821 @@
+<Window x:Class="Hs75tTool.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:dd="urn:gong-wpf-dragdrop"
+        Title="yeah" Height="920" Width="1500"
+        MinHeight="760" MinWidth="1180"
+        Background="#0F1115" Foreground="#F4F6F8" FontFamily="Segoe UI"
+        WindowStyle="None" ResizeMode="CanResize">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="36"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            CornerRadius="0"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="Bg" Color="#0F1115" />
+        <SolidColorBrush x:Key="Panel" Color="#171A20" />
+        <SolidColorBrush x:Key="PanelSoft" Color="#1D2129" />
+        <SolidColorBrush x:Key="PanelLift" Color="#242932" />
+        <SolidColorBrush x:Key="Line" Color="#303742" />
+        <SolidColorBrush x:Key="TextMuted" Color="#9AA5B4" />
+        <SolidColorBrush x:Key="Accent" Color="#4A6B8C" />
+        <SolidColorBrush x:Key="AccentSoft" Color="#2C4661" />
+        <SolidColorBrush x:Key="Green" Color="#2E7D32" />
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource Panel}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14" />
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="Margin" Value="0,0,8,8" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{StaticResource Accent}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.88" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.72" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Root" Property="Background" Value="#252B34" />
+                                <Setter TargetName="Root" Property="BorderBrush" Value="#252B34" />
+                                <Setter Property="Foreground" Value="#7D8794" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#303640" />
+            <Setter Property="BorderBrush" Value="#303640" />
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#8A2F2A" />
+            <Setter Property="BorderBrush" Value="#8A2F2A" />
+        </Style>
+
+        <Style x:Key="BindingBadgeUnbound" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="{StaticResource Accent}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style x:Key="BindingBadgeBound" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="{StaticResource Accent}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style x:Key="TitleBarButton" TargetType="Button">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Foreground" Value="#D8DEE6" />
+            <Setter Property="Background" Value="#0D0F12" />
+            <Setter Property="BorderBrush" Value="#0D0F12" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#242932" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#343B47" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CloseTitleBarButton" TargetType="Button" BasedOn="{StaticResource TitleBarButton}">
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C83B34" />
+                    <Setter Property="Foreground" Value="White" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#9F2D28" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Margin" Value="0,4,0,10" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#242932" />
+            <Setter Property="BorderBrush" Value="#3B4350" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Margin" Value="0,4,0,10" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#242932" />
+        </Style>
+
+        <Style x:Key="SlotPickerBox" TargetType="ComboBox">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#20252D" />
+            <Setter Property="BorderBrush" Value="#303742" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Foreground" Value="#F4F6F8" />
+                        <Setter Property="Background" Value="#20252D" />
+                        <Setter Property="Padding" Value="10,8" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ComboBoxItem">
+                                    <Border x:Name="ItemRoot" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsHighlighted" Value="True">
+                                            <Setter TargetName="ItemRoot" Property="Background" Value="#2B3340" />
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="ItemRoot" Property="Background" Value="#E8483F" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="ToggleButton"
+                                          Focusable="False"
+                                          HorizontalAlignment="Stretch"
+                                          Width="{TemplateBinding Width}"
+                                          MinWidth="{TemplateBinding MinWidth}"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          ClickMode="Press">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Root"
+                                                Background="{TemplateBinding Background}"
+                                                BorderBrush="#303742"
+                                                BorderThickness="1"
+                                                CornerRadius="7">
+                                            <Grid>
+                                                <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Root" Property="BorderBrush" Value="#6B7280" />
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="Root" Property="BorderBrush" Value="#E8483F" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                                <Grid>
+                                    <ContentPresenter x:Name="ContentSite"
+                                                      Content="{TemplateBinding SelectionBoxItem}"
+                                                      ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                      ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                                      Margin="12,0,34,0"
+                                                      IsHitTestVisible="False"
+                                                      VerticalAlignment="Center" />
+                                    <TextBlock Text="⌄" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,2" Foreground="#CBD5E1" />
+                                </Grid>
+                            </ToggleButton>
+                            <Popup x:Name="Popup"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   Placement="Bottom"
+                                   PopupAnimation="Fade">
+                                <Border Background="#20252D"
+                                        BorderBrush="#303742"
+                                        BorderThickness="1"
+                                        CornerRadius="7"
+                                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ScrollViewer MaxHeight="420">
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="OptionCheck" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#D8DEE6" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,14,8" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="36" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="Track"
+                                    Width="32"
+                                    Height="18"
+                                    CornerRadius="9"
+                                    Background="#303640"
+                                    BorderBrush="#3B4350"
+                                    BorderThickness="1"
+                                    VerticalAlignment="Center">
+                                <Ellipse x:Name="Knob"
+                                         Width="12"
+                                         Height="12"
+                                         Fill="#9AA5B4"
+                                         HorizontalAlignment="Left"
+                                         Margin="3,0" />
+                            </Border>
+                            <ContentPresenter Grid.Column="1"
+                                              Margin="8,0,0,0"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="#4A6B8C" />
+                                <Setter TargetName="Track" Property="BorderBrush" Value="#688EB5" />
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                                <Setter TargetName="Knob" Property="Fill" Value="#E8F2EA" />
+                                <Setter Property="Foreground" Value="#F4F6F8" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Track" Property="BorderBrush" Value="#6B7280" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SegmentRadioButton" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#D8DEE6" />
+            <Setter Property="Background" Value="#242932" />
+            <Setter Property="BorderBrush" Value="#333C49" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="7"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#E8483F" />
+                                <Setter TargetName="Root" Property="BorderBrush" Value="#E8483F" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.42" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GridTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#F4F6F8" />
+            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#20252D" />
+            <Setter Property="Foreground" Value="#C8D0DA" />
+            <Setter Property="BorderBrush" Value="#303742" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="8,0" />
+        </Style>
+
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="#1B2027" />
+            <Setter Property="Foreground" Value="#F4F6F8" />
+            <Setter Property="MinHeight" Value="36" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#242A33" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#3A2828" />
+                    <Setter Property="Foreground" Value="#FFFFFF" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="DataGridCell">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#F4F6F8" />
+            <Setter Property="BorderBrush" Value="#303742" />
+            <Setter Property="BorderThickness" Value="0,0,1,1" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#3A2828" />
+                    <Setter Property="Foreground" Value="White" />
+                    <Setter Property="BorderBrush" Value="#3A2828" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="36" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="32" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="360" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Background="#0D0F12" BorderBrush="#20242A" BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button Content="-" Style="{StaticResource TitleBarButton}" Click="Minimize_Click" />
+                    <Button Content="□" Style="{StaticResource TitleBarButton}" Click="MaximizeRestore_Click" />
+                    <Button Content="×" Style="{StaticResource CloseTitleBarButton}" Click="Close_Click" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="12,0,0,0">
+                    <Image x:Name="TitleIcon" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" />
+                    <TextBlock Text="yeah" VerticalAlignment="Center" Foreground="#F4F6F8" FontWeight="SemiBold" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Grid.Column="0" Background="#101319" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Style="{StaticResource Card}" Padding="10,12" Margin="0,0,0,12">
+                    <DockPanel LastChildFill="False">
+                        <!-- Model Selector -->
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="Model" FontWeight="SemiBold" VerticalAlignment="Center" Margin="2,0,10,0" />
+                            <ComboBox x:Name="DeviceModelList" SelectedIndex="1" Width="170" Height="36" Style="{StaticResource SlotPickerBox}" SelectionChanged="DeviceModelList_SelectionChanged">
+                                <ComboBoxItem Content="Hs75t HE" Tag="Hs75t" />
+                                <ComboBoxItem Content="HelloGanss HS75T" Tag="HS75T" />
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- Slot Group -->
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Slot" FontWeight="SemiBold" VerticalAlignment="Center" Margin="2,0,12,0" />
+                            <ComboBox x:Name="SlotList" Width="100" Margin="0" SelectionChanged="SlotList_SelectionChanged" Style="{StaticResource SlotPickerBox}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid HorizontalAlignment="Stretch">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="46" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Slot.Name}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text=" modified" Foreground="#FFB4A9">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Slot.IsDirty}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            
+                            <!-- Interactive Binding Badge -->
+                            <Button x:Name="SlotBindingBadge" Margin="12,0,0,0" Click="SlotBindingBadge_Click">
+                                <Button.ContextMenu>
+                                    <ContextMenu Background="#242932" Foreground="White" BorderBrush="#3B4350">
+                                        <MenuItem Header="Bind to Key / Mouse Button..." Click="BindSlot_Click" />
+                                        <Separator Background="#3B4350" />
+                                        <MenuItem Header="Clear Binding" Click="ClearSlotBinding_Click" Foreground="#FFB4A9" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                        </StackPanel>
+
+                        <!-- Vertical Divider -->
+                        <Rectangle x:Name="LibraryDivider" DockPanel.Dock="Left" Width="1" Fill="{StaticResource Line}" Margin="16,2,16,2" />
+
+                        <!-- Library Group -->
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                            <StackPanel x:Name="LibraryPanel" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Library" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                <ComboBox x:Name="PresetList" Width="240" MinWidth="240" Height="36" Margin="0,0,8,0" DisplayMemberPath="DisplayName" SelectionChanged="PresetList_SelectionChanged" Style="{StaticResource SlotPickerBox}" />
+                                <Button x:Name="UsePresetButton" Content="Use" Click="UsePreset_Click" Width="68" Style="{StaticResource PrimaryButton}" Margin="0,0,6,0" />
+                                <Button x:Name="DeletePresetButton" Content="Delete" Click="DeletePreset_Click" Width="76" Style="{StaticResource SecondaryButton}" Margin="0,0,12,0" />
+                            </StackPanel>
+                            <Button x:Name="SavePresetButton" Content="Save Preset" Click="SavePreset_Click" Width="120" Style="{StaticResource SecondaryButton}" Margin="0" />
+                        </StackPanel>
+
+                        <!-- Device Actions Group -->
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="ConnectButton" Content="Connect" Click="Connect_Click" Width="92" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" />
+                            <Button x:Name="ReadButton" Content="Read" Click="Read_Click" Width="72" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" />
+                            <Button x:Name="RestoreButton" Content="Restore" Click="Restore_Click" Width="82" Style="{StaticResource SecondaryButton}" Margin="0" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <Border x:Name="RecordingCardBorder" Grid.Row="1" Style="{StaticResource Card}" Padding="12" Margin="0,0,0,12">
+                    <StackPanel>
+                        <WrapPanel>
+                            <Button x:Name="RecordButton" Content="Record" Click="Record_Click" Width="108" Style="{StaticResource PrimaryButton}" />
+                            <Button x:Name="StopButton" Content="Stop" Click="Stop_Click" Width="86" Style="{StaticResource SecondaryButton}" />
+                            <Button x:Name="ClearButton" Content="Clear" Click="Clear_Click" Width="86" Style="{StaticResource SecondaryButton}" />
+                            <Button x:Name="SaveButton" Content="Save" Click="Save_Click" Width="86" Style="{StaticResource SecondaryButton}" />
+                            <Button x:Name="ImportButton" Content="Import" Click="Import_Click" Width="86" Style="{StaticResource SecondaryButton}" />
+                            <Button x:Name="ExportButton" Content="Export" Click="Export_Click" Width="86" Style="{StaticResource SecondaryButton}" />
+                            <Rectangle Width="1" Fill="{StaticResource Line}" Margin="6,4,14,12" />
+                            <CheckBox x:Name="AppendModeBox" Content="Append" Style="{StaticResource OptionCheck}" />
+                            <CheckBox x:Name="RealDelayBox" Content="Real delays" IsChecked="True" Style="{StaticResource OptionCheck}" />
+                            <CheckBox x:Name="RecordMouseBox" Content="Mouse clicks / wheel" IsChecked="True" Style="{StaticResource OptionCheck}" />
+                        </WrapPanel>
+                        
+                        <Expander Header="Advanced recording" Foreground="#D8DEE6" FontWeight="SemiBold" Margin="0,10,0,0">
+                            <WrapPanel Margin="0,10,0,0">
+                                <CheckBox x:Name="RecordMouseMovementBox" Content="Movement experimental" Style="{StaticResource OptionCheck}" />
+                                <TextBlock Text="Move scale %" VerticalAlignment="Center" Margin="0,0,6,8" Foreground="{StaticResource TextMuted}" />
+                                <TextBox x:Name="MouseRecordScaleBox" Text="25" Width="54" Margin="0,0,12,8" />
+                                <TextBlock Text="Flush ms" VerticalAlignment="Center" Margin="0,0,6,8" Foreground="{StaticResource TextMuted}" />
+                                <TextBox x:Name="MouseRecordFlushBox" Text="25" Width="54" Margin="0,0,12,8" />
+                                <TextBlock Text="Ignore &lt; ms" VerticalAlignment="Center" Margin="0,0,6,8" Foreground="{StaticResource TextMuted}" />
+                                <TextBox x:Name="MinRecordedDelayBox" Text="10" Width="64" Margin="0,0,12,8" />
+                                <Button x:Name="StartHotkeyButton" Content="Start key: F9" Click="CaptureStartHotkey_Click" Width="118" Style="{StaticResource SecondaryButton}" />
+                                <Button x:Name="StopHotkeyButton" Content="Stop key: F10" Click="CaptureStopHotkey_Click" Width="118" Style="{StaticResource SecondaryButton}" />
+                                <Button x:Name="EmergencyHotkeyButton" Content="Safe key: F12" Click="CaptureEmergencyHotkey_Click" Width="118" Style="{StaticResource SecondaryButton}" />
+                                <Button x:Name="EmergencyReleaseButton" Content="Release All Keys" Click="EmergencyRelease_Click" Width="132" Style="{StaticResource DangerButton}" />
+                            </WrapPanel>
+                        </Expander>
+                    </StackPanel>
+                </Border>
+
+                <Grid Grid.Row="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Margin="0,0,0,8" Grid.Row="0">
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Timeline rows" FontWeight="SemiBold" Foreground="#D8DEE6" VerticalAlignment="Center" Margin="0,0,16,0" />
+                            <Border x:Name="SummaryDurationBadge" Background="#2C4661" CornerRadius="4" Padding="8,4" Margin="0,0,6,0" Visibility="Collapsed">
+                                <TextBlock x:Name="SummaryDurationText" Foreground="#E0E8F0" FontWeight="SemiBold" FontSize="12" />
+                            </Border>
+                            <Border x:Name="SummaryRowsBadge" Background="#242932" CornerRadius="4" Padding="8,4" Margin="0,0,6,0" Visibility="Collapsed">
+                                <TextBlock x:Name="SummaryRowsText" Foreground="#C8D0DA" FontSize="12" />
+                            </Border>
+                            <Border x:Name="SummaryEventsBadge" Background="#242932" CornerRadius="4" Padding="8,4" Margin="0,0,6,0" Visibility="Collapsed">
+                                <TextBlock x:Name="SummaryEventsText" Foreground="#C8D0DA" FontSize="12" />
+                            </Border>
+                            <Border x:Name="SummaryBytesBadge" Background="#242932" CornerRadius="4" Padding="8,4" Margin="0,0,6,0" Visibility="Collapsed">
+                                <TextBlock x:Name="SummaryBytesText" Foreground="#C8D0DA" FontSize="12" />
+                            </Border>
+                        </StackPanel>
+
+                        <WrapPanel x:Name="EditActionsPanel" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                            <Button x:Name="AddActionButton" Content="+ Add Action" Click="AddAction_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,12,0">
+                                <Button.ContextMenu>
+                                    <ContextMenu Background="#242932" Foreground="White" BorderBrush="#3B4350">
+                                        <MenuItem Header="Key Tap" Click="CaptureRowKey_Click" />
+                                        <MenuItem Header="Hold Key" Click="CaptureHoldKey_Click" />
+                                        <Separator Background="#3B4350" />
+                                        <MenuItem Header="Fixed Delay" Click="InsertFixed_Click" />
+                                        <MenuItem Header="Random Delay" Click="InsertRandom_Click" />
+                                        <Separator Background="#3B4350" />
+                                        <MenuItem Header="Mouse Click" Click="InsertMouseClick_Click" />
+                                        <MenuItem Header="Wheel" Click="InsertMouseWheel_Click" />
+                                        <MenuItem Header="Mouse Move (experimental)" Click="InsertMouseMove_Click" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                            <Button Content="Move Up" Click="MoveUp_Click" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" />
+                            <Button Content="Move Down" Click="MoveDown_Click" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" />
+                            <Button Content="Duplicate" Click="Duplicate_Click" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" />
+                            <Button Content="Delete" Click="Delete_Click" Style="{StaticResource SecondaryButton}" Margin="0" />
+                        </WrapPanel>
+                    </DockPanel>
+
+                    <!-- Flow Timeline Settings Bar -->
+                    <Border Grid.Row="1" Background="#1D232B" CornerRadius="6" Padding="14,10" Margin="0,0,0,8" BorderBrush="#252B34" BorderThickness="1">
+                        <DockPanel LastChildFill="False">
+                            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                                <CheckBox x:Name="ShowKeyDownUpBox" Content="SHOW KEY DOWN / KEY UP"
+                                          IsChecked="True" Style="{StaticResource OptionCheck}"
+                                          Checked="FlowViewOption_Changed" Unchecked="FlowViewOption_Changed" />
+                                <Rectangle Width="1" Fill="{StaticResource Line}" Margin="12,2,12,2" />
+                                <CheckBox x:Name="UseStandardDelaysBox" Content="USE STANDARD DELAYS"
+                                          IsChecked="False" Style="{StaticResource OptionCheck}"
+                                          Checked="FlowViewOption_Changed" Unchecked="FlowViewOption_Changed" />
+                                <TextBox x:Name="StandardDelayMsBox" Text="50" Width="54" Margin="8,0,0,0"
+                                         VerticalAlignment="Center" />
+                                <TextBlock Text="ms" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            </StackPanel>
+                            <TextBlock x:Name="StandardDelayDescription" DockPanel.Dock="Left"
+                                       Text="Currently using a standard delay between actions"
+                                       Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="16,0,0,0"
+                                       Visibility="Collapsed" />
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Flow Timeline -->
+                    <ListBox x:Name="FlowTimeline" Grid.Row="2"
+                             Background="#1B2027" BorderBrush="#303742" BorderThickness="1"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             SelectionMode="Extended"
+                             SelectionChanged="FlowTimeline_SelectionChanged"
+                             PreviewKeyDown="FlowTimeline_PreviewKeyDown"
+                             Padding="10"
+                             dd:DragDrop.IsDragSource="True"
+                             dd:DragDrop.IsDropTarget="True"
+                             dd:DragDrop.DropHandler="{Binding RelativeSource={RelativeSource AncestorType=Window}}">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="2" />
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="BorderThickness" Value="2" />
+                                <Setter Property="BorderBrush" Value="Transparent" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Bd"
+                                                    Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="6"
+                                                    Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                                    <Setter TargetName="Bd" Property="Background" Value="#1A4A6B8C" />
+                                                </Trigger>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#12FFFFFF" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Vertical" MinWidth="36" Margin="2">
+                                    <!-- Up Arrow -->
+                                    <TextBlock Text="▲" FontSize="9" Foreground="#9AA5B4"
+                                               HorizontalAlignment="Center" Margin="0,0,0,2"
+                                               Visibility="{Binding ShowUpArrowVisibility}" />
+                                    <!-- Block Body -->
+                                    <Border Background="{Binding BadgeBackground}" CornerRadius="5"
+                                            Padding="10,6" MinWidth="32" HorizontalAlignment="Center">
+                                        <TextBlock Text="{Binding Label}" Foreground="{Binding BadgeForeground}"
+                                                   FontWeight="SemiBold" FontSize="13"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                    <!-- Down Arrow -->
+                                    <TextBlock Text="▼" FontSize="9" Foreground="#9AA5B4"
+                                               HorizontalAlignment="Center" Margin="0,2,0,0"
+                                               Visibility="{Binding ShowDownArrowVisibility}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Grid.Column="1" Background="#151820" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="RightEditorPanel" Margin="18">
+                <Border x:Name="SelectedRowCard" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Selected Row" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock x:Name="SelectedSummaryText" Text="No row selected." Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,12" />
+
+                        <StackPanel x:Name="EmptySelectionPanel">
+                            <Border Background="#1D232B" CornerRadius="8" Padding="20" Margin="0,10,0,0">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="Nothing selected" FontWeight="SemiBold" FontSize="15" HorizontalAlignment="Center" />
+                                    <TextBlock Text="Use + Add Action or select a timeline row to edit it." Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel x:Name="MultiSelectionPanel" Visibility="Collapsed">
+                            <TextBlock Text="Multiple rows selected." Foreground="{StaticResource TextMuted}" Margin="0,0,0,10" />
+                            <Button Content="Delete Selected" Click="Delete_Click" Style="{StaticResource SecondaryButton}" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="KeyEditorPanel" Visibility="Collapsed">
+                            <TextBlock Text="Key action" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            
+                            <Button x:Name="RebindKeyButton" Content="Rebind Key" Click="RebindKey_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,10" />
+                            <Button x:Name="ToggleKeyStateButton" Content="Toggle Down / Up" Click="ToggleKeyState_Click" Style="{StaticResource SecondaryButton}" Margin="0,0,0,16" />
+                            
+                            <Separator Margin="0,0,0,16" Background="#2C313A" />
+                            
+                            <TextBlock Text="Insert a complete key tap (down + delay + up) after this row:" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                            <Button x:Name="CaptureRowKeyButton" Content="Insert Tap After" Click="CaptureRowKey_Click" Style="{StaticResource SecondaryButton}" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="DelayEditorPanel" Visibility="Collapsed">
+                            <TextBlock Text="Fixed delay ms" FontWeight="SemiBold" />
+                            <TextBox x:Name="FixedDelayBox" Text="100" />
+                            <Button Content="Apply Fixed" Click="ApplyFixed_Click" Style="{StaticResource PrimaryButton}" />
+
+                            <TextBlock Text="Random delay range ms" FontWeight="SemiBold" Margin="0,10,0,0" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="RandomMinBox" Text="1000" />
+                                <TextBox x:Name="RandomMaxBox" Grid.Column="2" Text="8000" />
+                            </Grid>
+                            <Button Content="Apply Random" Click="ApplyRandom_Click" Style="{StaticResource PrimaryButton}" />
+                            <Button Content="Convert Fixed / Random" Click="Convert_Click" Style="{StaticResource SecondaryButton}" />
+                        </StackPanel>
+
+                        <StackPanel x:Name="MouseEditorPanel" Visibility="Collapsed">
+                            <TextBlock Text="Mouse action" FontWeight="SemiBold" />
+                            <ComboBox x:Name="MouseButtonBox" SelectedIndex="0">
+                                <ComboBoxItem Content="Left" Tag="1" />
+                                <ComboBoxItem Content="Right" Tag="2" />
+                                <ComboBoxItem Content="Middle" Tag="3" />
+                                <ComboBoxItem Content="X1 / Back" Tag="4" />
+                                <ComboBoxItem Content="X2 / Forward" Tag="5" />
+                            </ComboBox>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="MouseDxBox" Text="25" />
+                                <TextBox x:Name="MouseDyBox" Grid.Column="2" Text="0" />
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="MouseWheelBox" Text="-1" />
+                                <TextBox x:Name="MousePanBox" Grid.Column="2" Text="0" />
+                            </Grid>
+                            <Button Content="Apply Mouse Button" Click="ApplyMouseButton_Click" Style="{StaticResource SecondaryButton}" />
+                            <Button Content="Apply Mouse Move / Wheel" Click="ApplyMouseMotion_Click" Style="{StaticResource SecondaryButton}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Macro Utilities" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" />
+                        <TextBlock Text="Convert all fixed delays in this macro to random delays bounded by an offset." Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Global Random Delay (+ms):" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <TextBox x:Name="GlobalRandomMaxBox" Grid.Column="1" Text="60" Margin="0" />
+                        </Grid>
+                        <Button Content="Convert All Fixed to Random" Click="ApplyGlobalRandom_Click" Style="{StaticResource PrimaryButton}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Playback" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" />
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="RunOnceMode" Content="Once" IsChecked="True" GroupName="PlaybackMode" Style="{StaticResource SegmentRadioButton}" />
+                            <RadioButton x:Name="RepeatMode" Content="Repeat" GroupName="PlaybackMode" Style="{StaticResource SegmentRadioButton}" />
+                            <RadioButton x:Name="LoopMode" Content="Stop" GroupName="PlaybackMode" Style="{StaticResource SegmentRadioButton}" />
+                            <RadioButton x:Name="WhileHeldMode" Content="Held" GroupName="PlaybackMode" IsEnabled="False" Style="{StaticResource SegmentRadioButton}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsChecked, ElementName=RepeatMode}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <TextBlock Text="Repeat" VerticalAlignment="Center" Foreground="{StaticResource TextMuted}" Margin="0,0,8,0" />
+                            <TextBox x:Name="RepeatCountBox" Text="2" Width="58" Margin="0,0,8,0" />
+                            <TextBlock Text="times" VerticalAlignment="Center" Foreground="{StaticResource TextMuted}" />
+                        </StackPanel>
+                        <TextBlock Text="Repeat writes expanded onboard rows." Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Validation" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock x:Name="ValidationText" Text="OK" Foreground="#FFB4A9" TextWrapping="Wrap" Margin="0,6,0,0" />
+
+                        <Expander Header="Advanced raw data" Margin="0,14,0,8" Foreground="#D8DEE6">
+                            <TextBox x:Name="RawHexBox" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="Consolas" MinHeight="120" />
+                        </Expander>
+                        <Button Content="Apply Raw Hex to Slot" Click="ApplyRaw_Click" Style="{StaticResource SecondaryButton}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#0A0C0F" Padding="12,6">
+            <TextBlock x:Name="StatusText" Text="Not connected." Foreground="#C8D0DA" />
+        </Border>
+    </Grid>
+</Window>

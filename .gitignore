@@ -1,0 +1,34 @@
+# Build output
+src/**/bin/
+src/**/obj/
+src/Hs75tTool.Desktop/Build/
+
+# .NET
+*.user
+*.suo
+.vs/
+*.rsuser
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Scratch / local-only
+*.bak
+*.log
+*.tmp
+script.py
+test.cs
+
+# Agent internals
+.agents/
+graphify-out/
+.graphifyignore
+
+# Archives
+*.zip
+*.rar
+
+# Large vendor binaries
+COMPLETELY STOCK FIRMWARE/
